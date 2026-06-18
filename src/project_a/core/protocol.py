@@ -61,7 +61,6 @@ class AgentObservation:
             for field in self.fields
         )
 
-
 @dataclass(frozen=True, slots=True)
 class AgentAction:
     """An action proposed by a decentralized policy."""
@@ -69,12 +68,15 @@ class AgentAction:
     agent_id: str
     action_type: str
     amount: float = 0.0
+    target_id: str | None = None
 
     def __post_init__(self) -> None:
         if not self.agent_id.strip():
             raise ValueError("agent_id cannot be empty")
         if not self.action_type.strip():
             raise ValueError("action_type cannot be empty")
+        if self.target_id is not None and not self.target_id.strip():
+            raise ValueError("target_id cannot be blank")
 
 
 @dataclass(frozen=True, slots=True)
