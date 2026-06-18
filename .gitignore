@@ -7,4 +7,5 @@ __pycache__/
 htmlcov/
 .env
 results/raw/
-.DS_Store.qwen/
+.DS_Store
+.qwen/
